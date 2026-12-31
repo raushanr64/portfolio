@@ -33,21 +33,4 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches){on=false;$('run').text
 new IntersectionObserver(l=>seen=l[0].isIntersecting).observe(cv);
 data('circle');(function loop(){if(on&&seen&&ep<3000){let m;for(let i=0;i<6;i++)m=train();draw(m)}requestAnimationFrame(loop)})();
 
-// ---- keyword retrieval ----
-const K=[
-['project projects built build made work','I have built four projects: Stockology AI Chatbot, Support Ticket Classifier, AI Face Attendance System and a Flappy Bird AI using DQN.'],
-['rag llm llms chatbot stockology generative genai fastapi retrieval','Yes. I built the Stockology AI Chatbot with an LLM, Retrieval-Augmented Generation over website content and a FastAPI backend.'],
-['ticket classifier classification support nlp text','Support Ticket Classifier sorts customer tickets into categories using text preprocessing, feature extraction and classification.'],
-['face attendance vision opencv recognition image camera','AI Face Attendance System uses Python and OpenCV to recognise faces and record attendance.'],
-['flappy bird dqn reinforcement game pytorch deep agent','Flappy Bird AI learns with a Deep Q-Network in PyTorch, using experience replay and Gymnasium.'],
-['study studying college university education diploma cgpa where degree','I am doing a Diploma in Computer Science and Engineering at LNCT University, Bhopal (2024-2027), CGPA 7.92.'],
-['skill skills language languages python stack tech know tools sql','My stack: Python, C, C++, SQL, PyTorch, OpenCV, Pandas, NumPy, FastAPI, Streamlit, Git.'],
-['certificate certificates certification course hackathon achievement ideathon','Certifications: Prime (AI/ML) from Apna College, SQL Intermediate from HackerRank, and courses from Simplilearn and Scaler. I also took part in the AMD Slingshot Ideathon 2026.'],
-['hire internship contact email reach job available','I am looking for an AI/ML internship. Email: raushankumarrajr64@gmail.com']];
-const stop=new Set('a an the you your do does is are have has what which i me my of in on to and for with can tell about'.split(' '));
-function ask(q){const t=[...new Set((q.toLowerCase().match(/[a-z+]+/g)||[]).filter(w=>!stop.has(w)))];
-const R=K.map(([k,a])=>{const s=k.split(' ');return{a,n:t.filter(w=>s.includes(w)).length}}).filter(r=>r.n).sort((x,y)=>y.n-x.n).slice(0,2);
-const box=$('ans');box.textContent='';(R.length?R:[{a:'No matching fact found. Try asking about projects, skills, education or internship.',n:0}]).forEach(r=>{const d=document.createElement('div'),s=document.createElement('small');d.textContent=r.a;s.textContent='keywords matched: '+r.n+' of '+t.length;d.append(s);box.append(d)})}
-$('f').onsubmit=e=>{e.preventDefault();ask($('q').value)};
-document.querySelectorAll('.ask .ctl button').forEach(b=>b.onclick=()=>{$('q').value=b.textContent;ask(b.textContent)});
 })();
